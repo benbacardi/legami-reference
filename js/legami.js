@@ -95,6 +95,15 @@ const characters = {
     GHOST_TEDDY: { name: "Ghost Teddy", statement: "Guess who's back?", image: "ghostteddy.png" },
     KOALA_3: { name: "Koala", statement: "Sleeping La Vida Loca", image: "koala.jpg" },
     SNOWMAN: { name: "Snowman", statement: "Let Magic Warm Your Heart", image: "snowman.jpg" },
+    HERMIONE: { name: "Hermione", statement: "It's Levi-oh-sa, not levi-oh-sah!", image: "hermione.png" },
+    HARRY_POTTER_1: { name: "Harry Potter", statement: "I want to be a wizard", image: "harrypotter.png" },
+    RON: { name: "Ron", statement: "Weasley is our king", image: "ron.png" },
+    HARRY_POTTER_2: { name: "Harry Potter", statement: "Gryffindor Common Room", image: "harrypotter2.png" },
+    HEDWIG: { name: "Hedwig", statement: "Owl Post", image: "hedwig.png" },
+    VOLDEMORT: { name: "Voldemort", statement: "You-know-who", image: "voldemort.png" },
+    NAGINI: { name: "Nagini", statement: "You're a Parselmouth!", image: "nagini.png" },
+    HOGWARTS_LETTER: { name: "Hogwarts Letter", statement: "Special Delivery", image: "hogwartsletter.png" },
+    SORTING_HAT: { name: "Sorting Hat", statement: "You could be great, you know", image: "sortinghat.png" },
 }
 
 const characterGroups = {
@@ -157,6 +166,14 @@ const characterGroups = {
     ARCTIC_FOX: { "name": "Arctic Fox", characters: [characters.ARCTIC_FOX] },
     HUSKY: { "name": "Husky", characters: [characters.HUSKY] },
     SNOWMAN: { "name": "Snowman", characters: [characters.SNOWMAN] },
+    HERMIONE: { "name": "Hermione", characters: [characters.HERMIONE] },
+    HARRY_POTTER: { "name": "Harry Potter", characters: [characters.HARRY_POTTER_1, characters.HARRY_POTTER_2] },
+    RON: { "name": "Ron", characters: [characters.RON] },
+    HEDWIG: { "name": "Hedwig", characters: [characters.HEDWIG] },
+    VOLDEMORT: { "name": "Voldemort", characters: [characters.VOLDEMORT] },
+    NAGINI: { "name": "Nagini", characters: [characters.NAGINI] },
+    HOGWARTS_LETTER: { "name": "Hogwarts Letter", characters: [characters.HOGWARTS_LETTER] },
+    SORTING_HAT: { "name": "Sorting Hat", characters: [characters.SORTING_HAT] },
 }
 
 const colors = {
@@ -185,6 +202,8 @@ const events = {
 const multipacks = {
 
     // 2026
+    HARRY_POTTER: { name: "Harry Potter", event: null, year: 2026, legamiId: "HPEPSET0001", image: "HPEPSET0001_9.webp" },
+    HARRY_POTTER_FRIENDS: { name: "Harry Potter", event: null, year: 2026, legamiId: "HPCPPSET1", image: "HPCPPSET1_5.webp" },
     SPOOKY_PARTY: { name: "Spooky Party", event: events.HALLOWEEN, year: 2026, legamiId: "EP0095", image: "EP0095_1.webp" },
     SPOOKY_PARTY_FRIENDS: { name: "Spooky Party", event: events.HALLOWEEN, year: 2026, legamiId: "CPPSET3", image: "CPPSET3_5.webp" },
     JINGLE_ALL_THE_WAY: { name: "Jingle All The Way", event: events.CHRISTMAS, year: 2026, legamiId: "CPPSET4", image: "CPPSET4_5.webp" },
@@ -214,6 +233,18 @@ const multipacks = {
 
 const pens = [
     // 2026
+
+    { id: "E078", character: characters.HERMIONE, color: colors.RED, type: types.ERASABLE, multipack: multipacks.HARRY_POTTER, year: 2026, image: "HPEPSET0001_3.webp" },
+    { id: "E079", character: characters.HARRY_POTTER_1, color: colors.BLACK, type: types.ERASABLE, multipack: multipacks.HARRY_POTTER, year: 2026, image: "HPEPSET0001_4.webp" },
+    { id: "E080", character: characters.RON, color: colors.BLUE, type: types.ERASABLE, multipack: multipacks.HARRY_POTTER, year: 2026, image: "HPEPSET0001_5.webp" },
+    { id: "E081", character: characters.HARRY_POTTER_2, color: colors.BLACK, type: types.ERASABLE, year: 2026, image: "erasable-harrypotter.webp", legamiId: "HPEP0004" },
+    { id: "E082", character: characters.HEDWIG, color: colors.BLUE, type: types.ERASABLE, year: 2026, image: "erasable-hedwig.webp", legamiId: "HPEP0005" },
+
+    { id: "F030", character: characters.VOLDEMORT, color: colors.BLUE, type: types.FRIENDS, multipack: multipacks.HARRY_POTTER_FRIENDS, year: 2026, image: "HPCPPSET1_3.webp", notes: "Glow in the dark" },
+    { id: "F031", character: characters.NAGINI, color: colors.BLACK, type: types.FRIENDS, multipack: multipacks.HARRY_POTTER_FRIENDS, year: 2026, image: "HPCPPSET1_4.webp", notes: "Glow in the dark" },
+
+    { id: "H009", character: characters.HOGWARTS_LETTER, color: colors.BLUE, type: types.HUGS, year: 2026, image: "hugs-hogwartsletter.webp", legamiId: "HPHUG0001" },
+    { id: "H010", character: characters.SORTING_HAT, color: colors.BLUE, type: types.HUGS, year: 2026, image: "hugs-sortinghat.webp", legamiId: "HPHUG0002" },
 
     { id: "E077", character: characters.SNOWMAN, color: colors.BLUE, type: types.ERASABLE, event: events.CHRISTMAS, year: 2026, image: "snowman.png", notes: "Mystery pen in advent calendar" },
 
