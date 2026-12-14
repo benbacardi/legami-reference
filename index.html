@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="fa/css/all.min.css">
     <link rel="stylesheet" href="css/simple-lightbox.min.css">
-    <link rel="stylesheet" href="css/style.css?v=10">
+    <link rel="stylesheet" href="css/style.css?v=11">
 
     <script src="js/legami.js?v=27"></script>
     <script src="js/simple-lightbox.min.js"></script>
@@ -172,7 +172,7 @@
 
             <template x-for="pen in filteredPens" :key="pen.id">
                 <div class="card" :class="{'discontinued': !penIsAvailable(pen), 'showingImages': showImages}"
-                    :data-id="pen.id" @click="toggleCollection(pen.id)">
+                    :data-id="pen.id" @click="if (!$event.target.closest('.tippy-box')) toggleCollection(pen.id)">
                     <div class="card-ribbon" x-show="!penIsAvailable(pen)">Discontinued</div>
                     <div class="card-content">
                         <div class="card-header">
@@ -257,7 +257,8 @@
 
                         </div>
                     </div>
-                    <div :class="'type type-' + pen.type.code" x-text="pen.type.name" x-tooltip="penIds(pen)"></div>
+                    <div :class="'type type-' + pen.type.code" x-text="pen.type.name"
+                        x-tooltip.html.interactive.border.10="penIds(pen)"></div>
                 </div>
             </template>
         </div>
@@ -318,19 +319,32 @@
                 events: events,
                 collection: JSON.parse(localStorage.getItem('owned') || '[]'),
 
+                slugify(text) {
+                    return (text || '')
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, '-')
+                        .replace(/^-|-$/g, '') || 'pen';
+                },
+
+                penLegamiUrl(name, code) {
+                    return `https://www.legami.com/en-gb/${this.slugify(name)}-V${encodeURIComponent(code)}.html`;
+                },
+
                 penIds(pen) {
-                    if (!pen.legamiId) {
+                    let ids = pen.legamiId;
+                    let name = `${pen.character.name} ${pen.type.name}`;
+                    if (!ids) {
                         if (pen.multipack && pen.multipack.legamiId) {
-                            const id = pen.multipack.legamiId;
-                            return Array.isArray(id) ? id.join(", ") : id;
+                            ids = pen.multipack.legamiId;
+                            name = pen.multipack.name;
+                        } else {
+                            return "Unknown ID";
                         }
-                        return "Unknown ID";
                     }
-                    if (Array.isArray(pen.legamiId)) {
-                        return pen.legamiId.join(", ");
-                    } else {
-                        return [pen.legamiId].join(", ");
-                    }
+                    const idList = Array.isArray(ids) ? ids : [ids];
+                    return idList
+                        .map(code => `<a href="${this.penLegamiUrl(name, code)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${code}</a>`)
+                        .join(", ");
                 },
 
                 penIsAvailable(pen) {

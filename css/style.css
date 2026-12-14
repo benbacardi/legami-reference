@@ -420,3 +420,12 @@ svg:focus,
 img:focus {
     outline: none;
 }
+
+.tippy-content a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.tippy-content a:hover {
+    color: rgb(var(--pink));
+}
